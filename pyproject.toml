@@ -1,0 +1,36 @@
+[project]
+name = "llamaindex-resume-analyzer-agent"
+version = "0.1.0"
+description = "Resume screening app with LlamaIndex, OpenAI embeddings, ChromaDB, and a ReAct Agent"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # Base
+    "python-dotenv>=1.0.0",
+    "streamlit>=1.33.0",
+
+    # ChromaDB for LlamaIndex 0.14.x
+    "chromadb==0.5.17",
+
+    # Pin for macOS Intel: work wheel for x86_64, fix 1.24.x
+    'onnxruntime==1.23.2; sys_platform == "darwin" and platform_machine == "x86_64"',
+
+    # LlamaIndex (`llama-index`, without llama-parse)
+    "llama-index-core==0.14.15",
+    "llama-index-llms-openai==0.6.21",
+    "llama-index-embeddings-openai==0.5.1",
+
+    # WARNING: adapter Chroma, for version core 0.14.x
+    "llama-index-vector-stores-chroma>=0.5.5,<0.6.0",
+
+    # Filereade without llama-parse (not use onnxruntime)
+    "llama-index-readers-file==0.5.6",
+
+    "posthog==3.0.1",
+]
+
+[tool.uv]
+# Valis syntacs
+required-environments = [
+  'sys_platform == "darwin" and platform_machine == "x86_64"',
+]
